@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mesa de Ayuda de TI - v1.0.0</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="encabezado">
+    <h1>Mesa de Ayuda y Automatización de TI</h1>
+    <p>IESTP Churcampa — Versión Base v1.0.0</p>
+  </header>
+
+  <main class="contenedor">
+    <section class="tarjeta">
+      <h2>Registrar Nuevo Ticket</h2>
+      <form id="formTicket">
+        <label for="usuario">Solicitante:</label>
+        <input type="text" id="usuario" placeholder="Nombre del usuario o área">
+
+        <label for="descripcion">Descripción del incidente:</label>
+        <textarea id="descripcion" rows="3" placeholder="Detalle el problema técnico"></textarea>
+
+        <label for="prioridad">Nivel de Prioridad:</label>
+        <select id="prioridad">
+          <option value="Baja">Baja</option>
+          <option value="Media">Media</option>
+          <option value="Alta">Alta</option>
+          <option value="Crítica">Crítica</option>
+        </select>
+
+        <button type="submit">Registrar Ticket</button>
+      </form>
+    </section>
+
+    <section class="tarjeta">
+      <h2>Bandeja de Tickets Registrados</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Solicitante</th>
+            <th>Incidente</th>
+            <th>Prioridad</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody id="listaTickets"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
