@@ -37,16 +37,38 @@ function guardarDatosLocales() {
   }
 }
 
+function cambiarEstadoTicket(idTicket) {
+  tickets = tickets.map(function (ticket) {
+    if (ticket.id === idTicket) {
+      const nuevoEstado = ticket.estado === "Abierto" ? "Resuelto" : "Abierto";
+      return {
+        id: ticket.id,
+        usuario: ticket.usuario,
+        descripcion: ticket.descripcion,
+        prioridad: ticket.prioridad,
+        estado: nuevoEstado
+      };
+    }
+    return ticket;
+  });
+
+  guardarDatosLocales();
+  mostrarTickets();
+}
+
 function mostrarTickets() {
   listaTickets.innerHTML = "";
   tickets.forEach(function (ticket) {
     const fila = document.createElement("tr");
+    const textoBoton = ticket.estado === "Abierto" ? "Resolver" : "Reabrir";
+
     fila.innerHTML = `
       <td>${escaparTexto(ticket.id)}</td>
       <td>${escaparTexto(ticket.usuario)}</td>
       <td>${escaparTexto(ticket.descripcion)}</td>
       <td>${escaparTexto(ticket.prioridad)}</td>
       <td>${escaparTexto(ticket.estado)}</td>
+      <td><button type="button" onclick="cambiarEstadoTicket('${escaparTexto(ticket.id)}')">${textoBoton}</button></td>
     `;
     listaTickets.appendChild(fila);
   });
