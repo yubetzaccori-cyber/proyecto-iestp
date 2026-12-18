@@ -10,6 +10,19 @@ function escaparTexto(texto) {
   return div.innerHTML;
 }
 
+function validarDatosTicket(usuario, descripcion, prioridad) {
+  if (usuario.length < 3) {
+    return "El nombre de usuario debe tener al menos 3 caracteres.";
+  }
+  if (descripcion.length < 5) {
+    return "La descripción del incidente debe tener al menos 5 caracteres.";
+  }
+  if (prioridad === "") {
+    return "Seleccione una prioridad para el ticket.";
+  }
+  return "";
+}
+
 function cargarDatosLocales() {
   try {
     const ticketsGuardados = localStorage.getItem("tickets_iestp");
@@ -81,8 +94,9 @@ formTicket.addEventListener("submit", function (evento) {
   const descripcion = document.getElementById("descripcion").value.trim();
   const prioridad = document.getElementById("prioridad").value;
 
-  if (usuario === "" || descripcion === "") {
-    alert("Por favor, complete el usuario y la descripción del incidente.");
+  const mensajeError = validarDatosTicket(usuario, descripcion, prioridad);
+  if (mensajeError !== "") {
+    alert(mensajeError);
     return;
   }
 
